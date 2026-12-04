@@ -1,0 +1,52 @@
+/* GardenFit tokens: greens from the app (ADR-052: #1F6B3A fill, #1B6535 text, #7DDB9A dark). */
+:root {
+  --ink: #152019; --ink-soft: #52605a; --paper: #f4f6f0; --surface: #fff; --line: #dde4d8;
+  --primary: #1f6b3a; --primary-hover: #14522b; --accent: #1b6535; --accent-tint: #e2efe4;
+  --leaf: #9fe3b0; --header-bg: rgb(244 246 240 / 0.86);
+  --hero: radial-gradient(120% 90% at 0% 0%, #2c6b44 0%, transparent 55%), linear-gradient(135deg, #0e2a1a 0%, #17432a 55%, #1f5c37 100%);
+  --shadow-s: 0 1px 2px rgb(14 42 26 / 0.06), 0 4px 14px rgb(14 42 26 / 0.05);
+  --shadow-l: 0 30px 60px -22px rgb(4 20 10 / 0.5);
+  --radius-s: 10px; --radius: 16px; --radius-l: 28px; --header-h: 68px;
+  /* Rounded headings like the app, using fonts already on the device. */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-head: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --ink: #e8efe9; --ink-soft: #a9b8ae; --paper: #0e1410; --surface: #171f1a; --line: #2a352d;
+  --primary: #2a7d48; --primary-hover: #348f55; --accent: #7ddb9a; --accent-tint: #1d3325;
+  --header-bg: rgb(14 20 16 / 0.86); color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 1.0625rem; line-height: 1.65; overflow-x: clip; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 0.5em; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; }
+h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 750; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0 0 1em; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.hero :focus-visible, .on-brand :focus-visible { outline-color: var(--leaf); }
+.container { width: min(1140px, 100% - 40px); margin-inline: auto; }
+.container.narrow { width: min(780px, 100% - 40px); }
+.section { padding-block: clamp(56px, 8vw, 104px); }
+.section.alt { background: var(--surface); border-block: 1px solid var(--line); }
+.section-head { max-width: 660px; margin: 0 auto 48px; text-align: center; }
+.section-head p { color: var(--ink-soft); }
+.eyebrow { display: block; color: var(--accent); font-weight: 650; font-size: 0.85rem; margin-bottom: 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px; border-radius: var(--radius-s); font-weight: 650; font-size: 1rem; text-decoration: none; border: 1px solid transparent; transition: background-color .15s, transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--primary); color: #fff; box-shadow: var(--shadow-s); }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-light { background: #fff; color: #10311e; }
+.btn-ghost { border-color: rgb(255 255 255 / 0.4); color: #fff; }
+.btn-ghost:hover { background: rgb(255 255 255 / 0.1); }
+.checks { list-style: none; padding: 0; margin: 0; }
+.checks li { position: relative; padding-left: 28px; margin-bottom: 12px; }
+.checks li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 100; background: var(--surface); padding: 10px 16px; border-radius: var(--radius-s); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

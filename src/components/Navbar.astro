@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import icon from '../assets/icon.png';
+import DownloadButton from './DownloadButton.astro';
+import { NAV, SITE } from '../data/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="header">
+  <div class="container bar">
+    <a class="brand" href="/">
+      <Image src={icon} alt="" width={36} height={36} densities={[1, 2]} loading="eager" />
+      <span>{SITE.name}</span>
+    </a>
+    <nav id="site-nav" aria-label="Main">
+      {NAV.map((item) => (
+        <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+      ))}
+      <DownloadButton label="Download App" class="btn-primary cta" />
+    </nav>
+    <button class="square" id="theme-toggle" type="button" aria-label="Switch light or dark theme"><Icon name="theme" size={20} /></button>
+    <button class="square menu" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><Icon name="menu" /></button>
+  </div>
+</header>
+
+<script>
+  const menu = document.getElementById('menu-toggle')!;
+  const nav = document.getElementById('site-nav')!;
+  const setOpen = (open: boolean) => {
+    menu.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+  };
+  menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { setOpen(false); menu.focus(); }
+  });
+  document.getElementById('theme-toggle')!.addEventListener('click', () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+  });
+</script>
+
+<style>
+  .header { position: sticky; top: 0; z-index: 20; background: var(--header-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 12px; min-height: var(--header-h); position: relative; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; color: var(--ink); text-decoration: none; font: 800 1.25rem var(--font-head); }
+  .brand :global(img) { border-radius: 9px; }
+  nav { display: flex; align-items: center; gap: 28px; margin-right: 8px; }
+  nav a:not(.btn) { color: var(--ink-soft); text-decoration: none; font-weight: 600; font-size: 0.95rem; padding-block: 10px; border-bottom: 2px solid transparent; }
+  nav a:not(.btn):hover, nav a[aria-current="page"] { color: var(--ink); }
+  nav a[aria-current="page"]:not(.btn) { border-bottom-color: var(--accent); }
+  nav :global(.cta) { min-height: 44px; font-size: 0.95rem; }
+  .square { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--radius-s); background: transparent; color: var(--ink); cursor: pointer; }
+  .menu { display: none; }
+  @media (max-width: 800px) {
+    .menu { display: grid; }
+    nav { display: none; position: absolute; top: 100%; left: -20px; right: -20px; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 8px 20px 20px; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-s); }
+    nav:global(.open) { display: flex; }
+    nav a:not(.btn) { padding-block: 14px; border-bottom: 1px solid var(--line); }
+    nav a[aria-current="page"]:not(.btn) { border-bottom-color: var(--accent); }
+    nav :global(.cta) { margin-top: 16px; }
+  }
+</style>

@@ -1,0 +1,8 @@
+---
+import { SITE } from '../data/site';
+interface Props { label?: string; class?: string }
+const { label = 'Download on the App Store', class: cls } = Astro.props;
+// Until SITE.appStoreUrl is filled in, the button is shown without a destination.
+const url = SITE.appStoreUrl || undefined;
+---
+<a class:list={['btn', cls]} href={url} rel={url && 'noopener'} aria-disabled={url ? undefined : 'true'}>{label}</a>

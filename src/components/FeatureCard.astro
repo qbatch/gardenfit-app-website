@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+interface Props { icon: string; title: string }
+const { icon, title } = Astro.props;
+---
+<article>
+  <span><Icon name={icon} /></span>
+  <h3>{title}</h3>
+  <p><slot /></p>
+</article>
+<style>
+  article { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-s); }
+  :global(.alt) article { background: var(--paper); }
+  span { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--accent-tint); color: var(--accent); margin-bottom: 16px; }
+  p { margin: 0; color: var(--ink-soft); font-size: 0.97rem; }
+</style>

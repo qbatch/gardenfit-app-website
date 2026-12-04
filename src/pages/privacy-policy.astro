@@ -1,0 +1,155 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../data/site';
+
+const sections = [
+  ['introduction', 'Introduction'], ['collect', 'Information we collect'], ['personal', 'Personal information'],
+  ['automatic', 'Automatically collected information'], ['use', 'How information is used'],
+  ['storage', 'Data storage and security'], ['cookies', 'Cookies and tracking technologies'],
+  ['third-parties', 'Third-party services'], ['sharing', 'Data sharing'], ['retention', 'Data retention'],
+  ['rights', 'Your privacy rights'], ['children', 'Children’s privacy'], ['transfers', 'International data transfers'],
+  ['changes', 'Changes to this policy'], ['contact', 'Help and questions'],
+];
+const n = (id: string) => `${sections.findIndex(([s]) => s === id) + 1}. ${sections.find(([s]) => s === id)![1]}`;
+---
+<MainLayout title="Privacy Policy | GardenFit" description="What the GardenFit iPhone app and this website store, what leaves your device, and the choices you have.">
+  <PageHeader title="Privacy Policy">
+    <p>Last updated: {SITE.lastUpdated}</p>
+  </PageHeader>
+
+  <div class="section">
+    <div class="container narrow">
+      <nav class="contents" aria-labelledby="contents-title">
+        <h2 id="contents-title">Contents</h2>
+        <ol>{sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+      </nav>
+
+      <section id="introduction">
+        <h2>{n('introduction')}</h2>
+        <p>This policy covers the GardenFit app for iPhone and this website. “We” and “us” mean the publisher of GardenFit.</p>
+        <p>In short: GardenFit has no user accounts, advertising or third-party analytics. Your garden records are stored on your iPhone. A photo leaves your device for identification only when you choose to send it.</p>
+      </section>
+
+      <section id="collect">
+        <h2>{n('collect')}</h2>
+        <h3>Stored on your iPhone</h3>
+        <ul>
+          <li><strong>Garden sites:</strong> name, ZIP code or USDA zone, time zone and any conditions or dimensions you enter.</li>
+          <li><strong>Plants:</strong> the plants you save, nicknames, notes, planting dates and photos you add.</li>
+          <li><strong>Care:</strong> tasks, completed or skipped events, soil observations and reminder settings.</li>
+          <li><strong>Scans:</strong> confirmed identification results. Preview photos and unconfirmed suggestions are not saved.</li>
+          <li><strong>App state:</strong> preferences, a random installation identifier, your scan count and your subscription status.</li>
+          <li><strong>Optional analytics:</strong> off by default. If you turn it on, coarse events (such as app opened, plant saved, care action or scan error) are recorded on your device only. They contain no photos, notes or location, and are not currently sent anywhere.</li>
+        </ul>
+        <h3>Sent when you identify a plant</h3>
+        <p>Only after you tap <strong>Identify</strong>:</p>
+        <ul>
+          <li>a resized copy of the photo, with location and other embedded details removed;</li>
+          <li>your random installation identifier and a request identifier, used to apply usage limits and avoid counting a repeated request twice.</li>
+        </ul>
+        <p>It goes over the internet through the GardenFit identification server to Pl@ntNet, an outside plant identification service. As with any internet request, the servers receive your IP address.</p>
+        <h3>Feedback you choose to share</h3>
+        <p>The feedback screen prepares text containing your message, category, app and catalog version, iOS version and installation identifier. You see it first and decide whether and where to share it. Garden photos and notes are not attached automatically.</p>
+        <h3>Permissions</h3>
+        <ul>
+          <li><strong>Camera:</strong> to take a photo of a plant. Asked only when you use it.</li>
+          <li><strong>Photos you pick:</strong> the iOS photo picker gives the app only the photos you select.</li>
+          <li><strong>Notifications:</strong> optional, for care reminders created on your device.</li>
+        </ul>
+        <p>GardenFit does not use your device’s location services.</p>
+      </section>
+
+      <section id="personal">
+        <h2>{n('personal')}</h2>
+        <p>The app does not ask for your name, email address, phone number or an account. A ZIP code, notes or photos you add could be personal; they are kept on your device, except for a photo you send for identification. Avoid photographing people or private details when scanning.</p>
+      </section>
+
+      <section id="automatic">
+        <h2>{n('automatic')}</h2>
+        <p><strong>App:</strong> the app does not automatically send usage, device or diagnostic information to us. Apple may collect App Store information and may share diagnostics with developers if you allow it in iOS.</p>
+        <p><strong>Identification server:</strong> keeps records needed to enforce usage limits and handle repeated requests.</p>
+        <p><strong>Website:</strong> this website has no analytics scripts or forms. The company hosting it may record standard server logs, such as IP address, browser type, requested page and time.</p>
+      </section>
+
+      <section id="use">
+        <h2>{n('use')}</h2>
+        <ul>
+          <li>to show plant information, compare plants with your sites and plan care;</li>
+          <li>to identify a plant you ask about;</li>
+          <li>to send the local reminders you turn on;</li>
+          <li>to apply free and Plus limits and check your subscription;</li>
+          <li>to protect the identification service from overuse.</li>
+        </ul>
+      </section>
+
+      <section id="storage">
+        <h2>{n('storage')}</h2>
+        <p>Garden records are kept in the app’s storage on your iPhone and rely on the protections of iOS and your device passcode. Depending on your iOS settings, app data may be included in device backups such as iCloud Backup. There is no GardenFit cloud sync. No method of storage or transmission is completely secure.</p>
+      </section>
+
+      <section id="cookies">
+        <h2>{n('cookies')}</h2>
+        <p>The app does not use cookies and does not track you across other apps or websites. This website sets no cookies. If you switch the light or dark theme, your choice is saved in your browser’s local storage and is not sent to us.</p>
+      </section>
+
+      <section id="third-parties">
+        <h2>{n('third-parties')}</h2>
+        <ul>
+          <li><strong>Pl@ntNet</strong> receives the photo you send for identification. Pl@ntNet says it does not store photos, but it keeps a history of requests. Its own terms and privacy policy apply.</li>
+          <li><strong>Apple</strong> processes purchases and subscriptions. We do not receive your payment card details.</li>
+        </ul>
+      </section>
+
+      <section id="sharing">
+        <h2>{n('sharing')}</h2>
+        <p>We do not sell your information or share it for advertising. Information leaves your device when you identify a plant, as described above, when you make a purchase through Apple, or when you export or share it yourself.</p>
+      </section>
+
+      <section id="retention">
+        <h2>{n('retention')}</h2>
+        <p><strong>On your iPhone:</strong> records stay until you delete them, erase all local data or remove the app. Your scan count is also kept in the iPhone Keychain, which can remain after you remove the app. <strong>Erase all local data</strong> removes sites, plants, photos, care data and scan history, and cancels care reminders. It keeps your installation identifier, scan count and subscription status. Exported files and backups are separate copies that you control.</p>
+        <p><strong>Servers:</strong> the identification server keeps usage records to apply scan limits. Any server logs recorded by a hosting provider are retained according to that provider’s practices.</p>
+      </section>
+
+      <section id="rights">
+        <h2>{n('rights')}</h2>
+        <p>In the app you can view and edit your records, delete individual plants, export your data as a ZIP file, erase local data, and turn off optional analytics, notifications or camera access.</p>
+        <p>Depending on where you live, you may have rights to access, correct or delete information held about you.</p>
+      </section>
+
+      <section id="children">
+        <h2>{n('children')}</h2>
+        <p>GardenFit is a general gardening app and is not directed to children. It has no accounts.</p>
+      </section>
+
+      <section id="transfers">
+        <h2>{n('transfers')}</h2>
+        <p>GardenFit is offered for the United States. A photo sent for identification may be processed outside the United States, including by Pl@ntNet.</p>
+      </section>
+
+      <section id="changes">
+        <h2>{n('changes')}</h2>
+        <p>We may update this policy, for example when app features change. The updated version will be posted on this page with a new “Last updated” date.</p>
+      </section>
+
+      <section id="contact">
+        <h2>{n('contact')}</h2>
+        <p>The <a href="/support">Support page</a> explains how to use the app and manage your data.</p>
+      </section>
+    </div>
+  </div>
+</MainLayout>
+
+<style>
+  .contents { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; margin-top: 24px; }
+  .contents h2 { font-size: 1.1rem; }
+  .contents ol { columns: 2; column-gap: 32px; padding-left: 22px; margin: 0; }
+  .contents li { break-inside: avoid; }
+  .contents a { display: block; padding-block: 5px; text-decoration: none; }
+  section { margin-top: 44px; overflow-wrap: break-word; }
+  section h2 { font-size: 1.45rem; }
+  section h3 { margin-top: 24px; }
+  li { margin-bottom: 8px; }
+  @media (max-width: 600px) { .contents ol { columns: 1; } }
+</style>

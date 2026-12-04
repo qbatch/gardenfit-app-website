@@ -1,0 +1,15 @@
+---
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<div class="page-header on-brand">
+  <div class="container narrow">
+    <h1>{title}</h1>
+    <slot />
+  </div>
+</div>
+<style>
+  .page-header { background: var(--hero); color: #fff; text-align: center; padding-block: clamp(48px, 8vw, 88px); }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+  .page-header :global(p) { margin: 0; color: rgb(255 255 255 / 0.85); }
+</style>
