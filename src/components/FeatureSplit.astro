@@ -1,0 +1,26 @@
+---
+interface Props { id: string; eyebrow: string; title: string; reverse?: boolean; alt?: boolean }
+const { id, eyebrow, title, reverse = false, alt = false } = Astro.props;
+---
+<section id={id} class:list={['section', { alt }]}>
+  <div class:list={['container', 'split', { reverse }]}>
+    <div class="copy">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2>{title}</h2>
+      <slot />
+    </div>
+    <div class="media"><slot name="media" /></div>
+  </div>
+</section>
+<style>
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .reverse .copy { order: 2; }
+  .copy :global(ul) { margin-block: 24px; }
+  .media { background: var(--hero); border-radius: var(--radius-l); padding: 40px 24px; display: flex; justify-content: center; align-items: center; gap: 18px; }
+  .media :global(.phone) { max-width: 260px; margin: 0; min-width: 0; }
+  @media (max-width: 860px) {
+    .split { grid-template-columns: minmax(0, 1fr); }
+    .reverse .copy { order: 0; }
+    .media { padding: 28px 18px; }
+  }
+</style>

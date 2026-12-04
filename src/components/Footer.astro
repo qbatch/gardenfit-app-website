@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import icon from '../assets/icon.png';
+import { NAV, SITE } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="container grid">
+    <div>
+      <p class="brand"><Image src={icon} alt="" width={32} height={32} densities={[1, 2]} /> {SITE.name}</p>
+      <p class="muted">Check how ornamental plants may fit your garden, save the ones you grow and keep up with their care. For iPhone, for US gardens.</p>
+    </div>
+    <nav aria-label="Footer">
+      {NAV.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a href={SITE.termsUrl} rel="noopener">Terms of Use (Apple)</a>
+    </nav>
+  </div>
+  <div class="container legal">
+    <p>Plant information and fit results are for general guidance.</p>
+    <p>© {year} {SITE.name}. Apple, iPhone and App Store are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<style>
+  footer { padding-block: 48px 28px; border-top: 1px solid var(--line); font-size: 0.95rem; }
+  .grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; }
+  .grid > div { max-width: 420px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 800 1.15rem var(--font-head); }
+  .brand :global(img) { border-radius: 8px; }
+  .muted, .legal { color: var(--ink-soft); }
+  nav { display: flex; flex-direction: column; }
+  nav a { color: var(--ink); text-decoration: none; padding-block: 9px; }
+  nav a:hover { color: var(--accent); text-decoration: underline; }
+  .legal { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.85rem; }
+  .legal p { margin-bottom: 6px; }
+</style>

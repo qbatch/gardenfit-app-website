@@ -1,0 +1,20 @@
+---
+import DownloadButton from './DownloadButton.astro';
+---
+<section class="section">
+  <div class="container">
+    <div class="cta on-brand">
+      <h2>Plant with a clearer picture</h2>
+      <p>Compare a plant with your own garden before you dig. No account needed.</p>
+      <div class="actions">
+        <DownloadButton class="btn-light" />
+        <a class="btn btn-ghost" href="/support">Read the guides</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .cta { background: var(--hero); color: #fff; border-radius: var(--radius-l); padding: clamp(36px, 7vw, 72px) 24px; text-align: center; }
+  p { color: rgb(255 255 255 / 0.85); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; margin-top: 24px; }
+</style>

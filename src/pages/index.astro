@@ -1,0 +1,208 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Hero from '../components/Hero.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import FeatureSplit from '../components/FeatureSplit.astro';
+import Phone from '../components/Phone.astro';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+import search from '../assets/screens/search.png';
+import detail from '../assets/screens/detail.png';
+import fit from '../assets/screens/fit.png';
+import bloom from '../assets/screens/bloom.png';
+import plant from '../assets/screens/plant.png';
+import { SITE } from '../data/site';
+
+const features = [
+  ['search', 'Offline plant catalog', `Search ${SITE.plantCount} ornamental plants by common or scientific name, with no connection.`],
+  ['fit', 'Garden fit check', 'Compare a plant with a site’s zone, sun, soil and space, and see the reasons for the result.'],
+  ['bloom', 'Seasonal discovery', 'Browse what typically blooms in each month and filter the list.'],
+  ['camera', 'Photo identification', 'Snap or choose a photo, get up to three suggestions and confirm your plant.'],
+  ['garden', 'My Garden', 'Save the plants you grow with a site, nickname, notes, planting date and photos.'],
+  ['calendar', 'Care calendar', 'See due and overdue tasks on Today, for your saved plants.'],
+  ['bell', 'Optional reminders', 'Turn on local notifications, or skip them and use Today instead.'],
+  ['history', 'Care history', 'Look back at completed and skipped tasks, with your observations.'],
+  ['shield', 'Export and erase', 'Take your records out as a ZIP file, or erase them from your iPhone.'],
+];
+
+const steps = [
+  { title: 'Find a plant', text: 'Search the catalog by name, or scan a photo.', src: search, alt: 'Search plants screen listing catalog plants with photos' },
+  { title: 'Check the fit', text: 'Add a garden site with your ZIP code or zone and compare the plant with it.', src: fit, alt: 'Garden fit report showing what was compared' },
+  { title: 'Save and care', text: 'Save it to My Garden and follow its care tasks on Today.', src: plant, alt: 'A saved plant with its garden site, details and care history' },
+];
+
+const factors = [
+  ['zone', 'Hardiness zone', 'Your USDA zone against the plant’s zone range.'],
+  ['sun', 'Sun', 'Full sun, part shade or full shade.'],
+  ['drop', 'Drainage and moisture', 'How water behaves where you plant.'],
+  ['layers', 'Soil type', 'Compared when both are known.'],
+  ['space', 'Space', 'Mature size against the room you have.'],
+  ['tool', 'Upkeep', 'The maintenance you want to take on.'],
+];
+
+const plans = [
+  ['Plant catalog, search and bloom months', 'Included', 'Included'],
+  ['Fit result with its main reasons', 'Included', 'Included'],
+  ['Care tasks, reminders, history and export', 'Included', 'Included'],
+  ['Active plants in My Garden', 'Up to 5', 'No limit'],
+  ['Photo identification scans', '5 in total', '100 a month (UTC)'],
+  ['Every fit factor, and other plants for your site', '—', 'Included'],
+  ['Show only seasonal plants that may fit your site', '—', 'Included'],
+];
+
+const why = [
+  ['Reasons, not just a verdict', 'A fit report shows what was compared and why you got the result.'],
+  ['Made for your garden', 'Describe each bed or patio once and compare plants against it.'],
+  ['No sign-up wall', 'Search, save and look after plants without creating an account.'],
+  ['Local first', 'Sites, plants, notes and history are stored on your iPhone.'],
+  ['Care that follows your plants', 'Complete, skip or snooze tasks and note how the soil feels.'],
+  ['Yours to keep', 'Your saved plants, care and export are always there.'],
+];
+---
+<MainLayout title="GardenFit: Plant fit and garden care for iPhone" description="Check how ornamental plants may fit your US garden, browse bloom months, save your plants and keep up with care. An iPhone app with no account required.">
+  <Hero />
+
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Features</span>
+        <h2>From “what is this?” to “what’s due today?”</h2>
+        <p>For flower beds, patio pots and the plant you just brought home.</p>
+      </div>
+      <div class="cards">
+        {features.map(([icon, title, text]) => <FeatureCard icon={icon} title={title}>{text}</FeatureCard>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps to a better-placed plant</h2>
+        <p>Start with a name or a photo. No sign-up.</p>
+      </div>
+      <ol class="steps">
+        {steps.map((step, i) => (
+          <li>
+            <span class="num" aria-hidden="true">{i + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+            <Phone src={step.src} alt={step.alt} />
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <FeatureSplit id="catalog" eyebrow="Plant catalog" title="Look up a plant, even offline">
+    <ul class="checks">
+      <li><strong>Search either name.</strong> Common and scientific names both work.</li>
+      <li><strong>Growing traits.</strong> Plant type, sun and other details at a glance.</li>
+      <li><strong>One tap onward.</strong> Check the fit or save the plant to My Garden.</li>
+    </ul>
+    <a href="/support#find-plants">Read the catalog guide</a>
+    <Phone slot="media" src={detail} alt="Plant details screen for purple coneflower" />
+  </FeatureSplit>
+
+  <FeatureSplit id="seasonal" eyebrow="Seasonal discovery" title="See what blooms, month by month" reverse alt>
+    <ul class="checks">
+      <li><strong>Pick a month</strong> and browse plants that typically bloom then.</li>
+      <li><strong>Filter the list</strong> by traits such as plant type, flower colour and height.</li>
+      <li><strong>Plan ahead.</strong> See typical bloom months, which vary by area.</li>
+    </ul>
+    <a href="/support#seasonal">Read the seasonal guide</a>
+    <Phone slot="media" src={bloom} alt="Seasonal screen listing plants that typically bloom in May" />
+  </FeatureSplit>
+
+  <section id="fit" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Garden fit</span>
+        <h2>Compared with your garden, factor by factor</h2>
+        <p>Describe a site once. Add as much or as little as you know.</p>
+      </div>
+      <div class="around">
+        <div class="side">{factors.slice(0, 3).map(([icon, title, text]) => (
+          <div class="factor"><Icon name={icon} /><div><h3>{title}</h3><p>{text}</p></div></div>
+        ))}</div>
+        <Phone src={fit} alt="Fit report for purple coneflower in a front bed" />
+        <div class="side">{factors.slice(3).map(([icon, title, text]) => (
+          <div class="factor"><Icon name={icon} /><div><h3>{title}</h3><p>{text}</p></div></div>
+        ))}</div>
+      </div>
+      <p class="note">Fit results are guidance to help you choose. The free report shows the main reasons; every factor is part of Plus.</p>
+    </div>
+  </section>
+
+  <section id="plus" class="section alt">
+    <div class="container narrow">
+      <div class="section-head">
+        <span class="eyebrow">Free and Plus</span>
+        <h2>Start free, upgrade if your garden grows</h2>
+        <p>GardenFit Plus is a monthly or yearly subscription. The app shows the current price from the App Store.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Plus</th></tr></thead>
+          <tbody>
+            {plans.map(([name, free, plus]) => (
+              <tr><th scope="row">{name}</th><td>{free === '—' ? <><span aria-hidden="true">—</span><span class="sr-only">Not included</span></> : free}</td><td>{plus}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">A subscription renews automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel it in your Apple Account settings. <a href={SITE.termsUrl} rel="noopener">Terms of Use</a> · <a href="/privacy-policy">Privacy Policy</a></p>
+    </div>
+  </section>
+
+  <section id="why" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why GardenFit</span>
+        <h2>Simple, private and built around you</h2>
+      </div>
+      <div class="why">
+        {why.map(([title, text]) => <div><h3>{title}</h3><p>{text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</MainLayout>
+
+<style>
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: center; }
+  .steps li { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  .steps p { color: var(--ink-soft); max-width: 30ch; flex: 1; }
+  .steps :global(.phone) { max-width: 260px; }
+  .num { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; margin-bottom: 14px; }
+  .around { display: grid; grid-template-columns: 1fr minmax(0, 280px) 1fr; gap: 32px; align-items: center; }
+  .side { display: grid; gap: 18px; }
+  .factor { display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; color: var(--accent); }
+  .factor :global(svg) { flex: none; margin-top: 2px; }
+  .factor h3 { color: var(--ink); font-size: 1rem; margin-bottom: 4px; }
+  .factor p { color: var(--ink-soft); margin: 0; font-size: 0.93rem; }
+  .note { max-width: 680px; margin: 36px auto 0; text-align: center; color: var(--ink-soft); font-size: 0.88rem; }
+  .table-wrap { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  thead th { background: var(--accent-tint); font-family: var(--font-head); }
+  tbody th { font-weight: 600; }
+  td { width: 24%; color: var(--ink-soft); }
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 40px; }
+  .why > div { border-top: 3px solid var(--accent); padding-top: 18px; }
+  .why p { color: var(--ink-soft); margin: 0; }
+  @media (max-width: 940px) {
+    .cards, .why { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+    .around { grid-template-columns: minmax(0, 1fr); }
+    .around :global(.phone) { order: -1; }
+  }
+  @media (max-width: 600px) {
+    .cards, .why { grid-template-columns: minmax(0, 1fr); }
+    th, td { padding: 12px 8px; font-size: 0.85rem; }
+  }
+</style>

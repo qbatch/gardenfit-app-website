@@ -1,0 +1,155 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import FAQ from '../components/FAQ.astro';
+import { SITE } from '../data/site';
+
+const topics = [
+  ['getting-started', 'Getting started'], ['find-plants', 'Plants and fit'], ['seasonal', 'Seasonal'],
+  ['scan', 'Scan'], ['care', 'Care'], ['plus', 'GardenFit Plus'], ['data', 'Your data'],
+  ['troubleshooting', 'Troubleshooting'], ['faq', 'FAQ'],
+];
+
+const troubleshooting = [
+  { q: 'My ZIP code does not give a zone', a: 'Check the five digits. If it still fails, switch to “Choose zone” in the site editor and pick your USDA hardiness zone yourself.' },
+  { q: 'The fit result says information is missing', a: 'Open the site and add the details you know, such as sun or drainage.' },
+  { q: 'Today shows no care tasks', a: 'Tasks appear when care is due. Save a plant to My Garden, give it a site, and check the Calendar for what is coming.' },
+  { q: 'A reminder did not arrive', a: 'Turn reminders on under Settings → Reminders, and allow notifications for GardenFit in iOS Settings. Focus modes can delay or silence them. Tasks stay on Today either way.' },
+  { q: 'Scan does not finish', a: 'Check your internet connection and try again, or use “Search plants instead”.' },
+  { q: 'No match was found for my photo', a: 'Use one clear, close photo of a leaf or flower, or the whole plant. You can also search the catalog by name.' },
+  { q: 'The camera does not open', a: 'Allow camera access for GardenFit in iOS Settings, or choose a photo from your library instead.' },
+  { q: 'Prices are not available', a: 'Prices come from the App Store. Check your connection and open the Plus screen again.' },
+  { q: 'I subscribed but Plus is still locked', a: 'Tap “Restore purchases” on the Plus screen, signed in with the Apple Account that bought it. A purchase awaiting approval unlocks only after it is approved.' },
+];
+
+const faq = [
+  { q: 'Do I need an account?', a: 'No. GardenFit does not have accounts.' },
+  { q: 'Where is GardenFit designed to be used?', a: 'It is made for residential ornamental gardens in the United States. The app is in English.' },
+  { q: 'Which devices are supported?', a: `iPhone with iOS ${SITE.minIOS} or later.` },
+  { q: 'Does it work offline?', a: 'Yes for the catalog, fit checks, My Garden, care and export. Photo identification and purchases need a connection.' },
+  { q: 'How accurate is the plant information?', a: 'Plant information and fit results are general guidance to help you choose. Conditions vary, so local advice is useful for important decisions.' },
+  { q: 'Does it use my GPS location?', a: 'No. You type a ZIP code or choose a zone yourself.' },
+  { q: 'What happens to my plants if Plus ends?', a: 'Your saved plants, care and export are still there.' },
+];
+---
+<MainLayout title="Support and FAQ | GardenFit" description="Guides, troubleshooting and answers for using GardenFit on your iPhone: garden sites, plant fit, scanning, care reminders, Plus and your data.">
+  <PageHeader title="How can we help?">
+    <p>Guides, fixes and answers for using GardenFit on your iPhone.</p>
+  </PageHeader>
+
+  <div class="section">
+    <div class="container narrow prose">
+      <nav class="topics" aria-label="Support topics">
+        {topics.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+      </nav>
+
+      <div class="note">
+        <h2>Where to find help</h2>
+        <p>This page explains how to use GardenFit and what to try when something goes wrong. The app also has short help topics under <strong>Settings → Help and feedback</strong> that work offline.</p>
+        <p>The app’s <strong>Send feedback</strong> screen prepares a text report that you can copy or share.</p>
+      </div>
+
+      <section id="getting-started">
+        <h2>Getting started</h2>
+        <p>GardenFit has five tabs: <strong>Today</strong> (care), <strong>Discover</strong> (catalog and seasonal), <strong>Scan</strong>, <strong>My Garden</strong> and <strong>Settings</strong>.</p>
+        <h3>Add a garden site</h3>
+        <p>A site is a place you garden, such as a front bed or a patio. Fit checks and care use its zone and time zone.</p>
+        <ol>
+          <li>Go to <strong>Settings → Garden sites</strong> and add a site.</li>
+          <li>Give it a name, then enter a <strong>ZIP code</strong> or choose your zone.</li>
+          <li>Add any conditions you know: site type, sun, soil, drainage, moisture, upkeep and space.</li>
+          <li>Tap <strong>Save</strong>.</li>
+        </ol>
+        <p>A hardiness zone describes typical winter cold. It is not a frost date.</p>
+      </section>
+
+      <section id="find-plants">
+        <h2>Find a plant and check its fit</h2>
+        <ol>
+          <li>In <strong>Discover</strong>, tap <strong>Search plants</strong> and type a common or scientific name.</li>
+          <li>Open the plant, then tap <strong>Check garden fit</strong>.</li>
+          <li>Read the result and the “What was compared” list.</li>
+          <li>Tap <strong>Save to My Garden</strong> if you grow it, then add a site, nickname, notes, planting date or photos.</li>
+        </ol>
+        <p><strong>Archive</strong> keeps a plant’s history and stops its reminders. <strong>Delete</strong> removes the plant and its records.</p>
+      </section>
+
+      <section id="seasonal">
+        <h2>Seasonal discovery</h2>
+        <ol>
+          <li>In <strong>Discover</strong>, tap <strong>See what blooms</strong>.</li>
+          <li>Choose a month and use <strong>Filters</strong> to narrow the list.</li>
+          <li>With Plus, show only plants that may fit your site.</li>
+        </ol>
+        <p>Months are typical for a zone band and vary where you are. They are not planting dates.</p>
+      </section>
+
+      <section id="scan">
+        <h2>Identify a plant from a photo</h2>
+        <p>Photo identification needs an internet connection.</p>
+        <ol>
+          <li>Open <strong>Scan</strong>, then <strong>Take photo</strong> or <strong>Choose from library</strong>.</li>
+          <li>Check the preview and the “Sent online” notice. Nothing is sent until you tap <strong>Identify</strong>.</li>
+          <li>Compare the suggestions, then choose <strong>This is my plant</strong> for the match, or search instead.</li>
+        </ol>
+      </section>
+
+      <section id="care">
+        <h2>Care tasks and reminders</h2>
+        <ul>
+          <li><strong>Today</strong> lists due and overdue tasks; <strong>Calendar</strong> shows what is coming.</li>
+          <li>For each task you can <strong>Complete</strong>, <strong>Skip</strong> or <strong>Snooze until tomorrow</strong>.</li>
+          <li>You can record whether soil feels dry, moist or wet.</li>
+          <li>Reminders are optional: <strong>Settings → Reminders</strong>.</li>
+          <li><strong>Care history</strong> keeps what you completed and skipped.</li>
+        </ul>
+      </section>
+
+      <section id="plus">
+        <h2>GardenFit Plus</h2>
+        <p>Free includes five active plants and five introductory scans. Plus removes the plant limit and adds 100 identification scans each month (UTC), every fit factor with other plant suggestions, and the seasonal site filter.</p>
+        <ul>
+          <li>Use <strong>Restore purchases</strong> after reinstalling or changing iPhone.</li>
+          <li>Cancel in your Apple Account settings at least 24 hours before the period ends.</li>
+          <li>Deleting the app or erasing its data does not cancel a subscription.</li>
+        </ul>
+        <p><a href={SITE.termsUrl} rel="noopener">Terms of Use (Apple’s standard licence agreement)</a></p>
+      </section>
+
+      <section id="data">
+        <h2>Export or erase your data</h2>
+        <ol>
+          <li>Go to <strong>Settings → Privacy and data</strong>.</li>
+          <li><strong>Export my data</strong> creates a ZIP file with your records and plant photos. Keep a copy somewhere safe before erasing or changing iPhone.</li>
+          <li><strong>Erase all local data</strong> permanently removes your garden records from the device. It cannot be undone.</li>
+        </ol>
+      </section>
+
+      <section id="troubleshooting">
+        <h2>Troubleshooting</h2>
+        <FAQ items={troubleshooting} />
+      </section>
+
+      <section id="faq">
+        <h2>Frequently asked questions</h2>
+        <FAQ items={faq} />
+      </section>
+
+      <p class="after">Questions about data? Read the <a href="/privacy-policy">Privacy Policy</a>.</p>
+    </div>
+  </div>
+</MainLayout>
+
+<style>
+  .topics { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 40px; }
+  .topics a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+  .topics a:hover { border-color: var(--accent); color: var(--accent); }
+  .note { background: var(--accent-tint); border-radius: var(--radius); padding: 24px; }
+  .note h2 { font-size: 1.2rem; }
+  .note p:last-child { margin: 0; }
+  section { margin-top: 52px; }
+  section h2 { font-size: 1.6rem; }
+  section h3 { margin-top: 24px; }
+  li { margin-bottom: 8px; }
+  .after { margin-top: 48px; text-align: center; }
+</style>

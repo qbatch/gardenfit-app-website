@@ -1,0 +1,49 @@
+---
+import Phone from './Phone.astro';
+import fit from '../assets/screens/fit.png';
+import detail from '../assets/screens/detail.png';
+import DownloadButton from './DownloadButton.astro';
+import { SITE } from '../data/site';
+---
+<section class="hero">
+  <div class="container grid">
+    <div>
+      <p class="badge">Garden planning and plant care for iPhone</p>
+      <h1>Right plant.<br /><span>Right spot.</span></h1>
+      <p class="lead">GardenFit compares ornamental plants with your own garden, explains what matches, and helps you keep up with care for the ones you grow.</p>
+      <div class="actions">
+        <DownloadButton class="btn-light" />
+        <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
+      </div>
+      <ul class="points">
+        <li>No account required</li>
+        <li>Your garden records stay on your iPhone</li>
+        <li>Catalog and care work offline</li>
+      </ul>
+    </div>
+    <div class="phones">
+      <Phone src={detail} alt="GardenFit plant details for Echinacea purpurea with a photo and a Check garden fit button" class="back" eager />
+      <Phone src={fit} alt="GardenFit fit report showing Good fit, with hardiness zone and sun both matching" class="front" eager />
+    </div>
+  </div>
+</section>
+<style>
+  .hero { background: var(--hero); color: #fff; overflow: hidden; padding-top: clamp(48px, 7vw, 84px); }
+  .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+  .grid > div:first-child { padding-bottom: clamp(48px, 7vw, 84px); }
+  .badge { display: inline-block; border: 1px solid rgb(255 255 255 / 0.3); background: rgb(255 255 255 / 0.08); border-radius: 99px; padding: 6px 16px; font-size: 0.85rem; font-weight: 600; margin-bottom: 24px; }
+  h1 span { color: var(--leaf); }
+  .lead { font-size: 1.18rem; max-width: 34em; color: rgb(255 255 255 / 0.88); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 28px; }
+  .points { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 0.93rem; color: rgb(255 255 255 / 0.85); }
+  .points li::before { content: "✓"; color: var(--leaf); margin-right: 8px; }
+  .phones { position: relative; align-self: end; height: 540px; }
+  .phones :global(.phone) { position: absolute; width: 53%; max-width: 280px; margin: 0; }
+  .phones :global(.back) { left: 4%; top: 80px; transform: rotate(-6deg); opacity: 0.92; }
+  .phones :global(.front) { right: 4%; top: 8px; }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .grid > div:first-child { padding-bottom: 36px; }
+    .phones { height: min(112vw, 480px); width: 100%; max-width: 500px; margin-inline: auto; }
+  }
+</style>
