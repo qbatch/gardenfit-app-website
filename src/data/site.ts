@@ -6,14 +6,12 @@ export const SITE = {
   appStoreUrl: '',
   plantCount: 150,
   minIOS: '17',
-  lastUpdated: '7 December 2026',
+  lastUpdated: '4 December 2026',
   termsUrl: 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
 };
 
 export const NAV = [
   { label: 'Home', href: '/' },
-  { label: 'Zone Finder', href: '/zone-finder' },
-  { label: 'Garden Calendar', href: '/garden-calendar' },
   { label: 'Support', href: '/support' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
 ];

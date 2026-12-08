@@ -34,7 +34,7 @@ const ogImage = Astro.site ? new URL('/og-image.png', Astro.site).href : '/og-im
           saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       })();
     </script>
-    <noscript><style>#menu-toggle, #theme-toggle { display: none !important; } @media (max-width: 1080px) { #site-nav { display: flex !important; position: static !important; flex-direction: row !important; flex-wrap: wrap; gap: 14px !important; } }</style></noscript>
+    <noscript><style>#menu-toggle, #theme-toggle { display: none !important; } @media (max-width: 800px) { #site-nav { display: flex !important; position: static !important; flex-direction: row !important; flex-wrap: wrap; gap: 14px !important; } }</style></noscript>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

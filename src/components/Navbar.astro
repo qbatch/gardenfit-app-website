@@ -55,7 +55,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   nav :global(.cta) { min-height: 44px; font-size: 0.95rem; }
   .square { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--radius-s); background: transparent; color: var(--ink); cursor: pointer; }
   .menu { display: none; }
-  @media (max-width: 1080px) {
+  @media (max-width: 800px) {
     .menu { display: grid; }
     nav { display: none; position: absolute; top: 100%; left: -20px; right: -20px; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 8px 20px 20px; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-s); }
     nav:global(.open) { display: flex; }
