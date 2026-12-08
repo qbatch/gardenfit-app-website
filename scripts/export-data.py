@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """Export the website's ZIP and calendar data from the app's bundled catalog (ADR-066).
 
-Run from anywhere: python3 website/scripts/export-data.py
-Re-run whenever GardenFit/Resources/catalog.sqlite changes, then commit the output.
+Run from anywhere: python3 scripts/export-data.py [path/to/catalog.sqlite]
+The default is the app repo (gardenfit-app-ios) checked out next to this one.
+Re-run whenever the app's catalog.sqlite changes, then commit the output.
 """
 import json
 import shutil
 import sqlite3
+import sys
 from pathlib import Path
 
 WEB = Path(__file__).resolve().parent.parent
-CATALOG = WEB.parent / "GardenFit/Resources/catalog.sqlite"
+CATALOG = (Path(sys.argv[1]).resolve() if len(sys.argv) > 1
+           else WEB.parent / "gardenfit-app-ios/GardenFit/Resources/catalog.sqlite")
 ZIP_DIR = WEB / "public/data/zip"
 SITE_DATA = WEB / "src/data/regional.json"
 BANDS = ["US-HZ3-5", "US-HZ6-7", "US-HZ8-9", "US-HZ10-11"]
