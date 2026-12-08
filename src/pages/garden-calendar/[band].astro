@@ -1,0 +1,75 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import data from '../../data/regional.json';
+import { BANDS, MONTHS } from '../../lib/zones';
+
+export function getStaticPaths() {
+  return BANDS.map((band) => ({ params: { band: band.slug }, props: { band } }));
+}
+
+const { band } = Astro.props;
+const plants = data.bands[band.code];
+const months = MONTHS.map((name, index) => ({
+  name,
+  id: name.toLowerCase(),
+  lists: [
+    { title: 'Typical planting month', plants: plants.filter((p) => p.plant.includes(index + 1)) },
+    { title: 'Typically in bloom', plants: plants.filter((p) => p.bloom.includes(index + 1)) },
+  ],
+}));
+const updated = new Date(`${data.built}T00:00:00Z`)
+  .toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<MainLayout title={`Garden Calendar for Zones ${band.label} | GardenFit`} description={`Typical planting and bloom months for ornamental garden plants in US hardiness zones ${band.label}.`}>
+  <PageHeader title={`Garden calendar: zones ${band.label}`}>
+    <p>Typical planting and bloom months for {plants.length} ornamental plants.</p>
+  </PageHeader>
+
+  <div class="section">
+    <div class="container narrow">
+      <p>These months are typical for the zone band. They are not frost dates or planting instructions for your ZIP. This is research data and may be wrong. Data updated {updated}.</p>
+      <p><a href="/zone-finder">Check your zone</a> · <a href="/garden-calendar">Other zones</a></p>
+
+      <nav class="months" aria-label="Months">
+        {months.map((month) => <a href={`#${month.id}`}>{month.name}</a>)}
+      </nav>
+
+      {months.map((month) => (
+        <section id={month.id} aria-labelledby={`${month.id}-title`}>
+          <h2 id={`${month.id}-title`}>{month.name}</h2>
+          {month.lists.map((list) => (
+            list.plants.length === 0
+              ? <p class="empty">{list.title}: none listed.</p>
+              : (
+                <details>
+                  <summary>{list.title} ({list.plants.length})</summary>
+                  <ul>
+                    {list.plants.map((p) => <li>{p.name} <i>{p.scientific}</i></li>)}
+                  </ul>
+                </details>
+              )
+          ))}
+        </section>
+      ))}
+    </div>
+  </div>
+</MainLayout>
+
+<script>
+  // Open the current month for the visitor; the page works without this.
+  const month = new Date().toLocaleString('en-US', { month: 'long' }).toLowerCase();
+  document.querySelectorAll(`#${month} details`).forEach((element) => element.setAttribute('open', ''));
+</script>
+
+<style>
+  .months { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 24px; }
+  .months a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+  section { margin-top: 36px; }
+  h2 { font-size: 1.5rem; }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-s); margin-bottom: 12px; padding: 0 18px; }
+  summary { cursor: pointer; padding-block: 12px; font-weight: 650; }
+  ul { margin: 0 0 16px; padding-left: 20px; }
+  i { color: var(--ink-soft); }
+  .empty { color: var(--ink-soft); }
+</style>
